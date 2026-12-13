@@ -93,3 +93,9 @@ Automated Windows builds run through GitHub Actions. `npm run test:ui` runs five
 `npm test` covers bulk parsing/mapping, PDF value round trips, appearances, flattening, independent records, Unicode validation, signature image export and photo cleanup, native file-operation handlers, local protocol boundaries, and unsaved-change handling. Test artifacts are written to `tmp/qa`.
 
 PDF rendering uses [Mozilla PDF.js](https://mozilla.github.io/pdf.js/). PDF writing uses [pdf-lib](https://pdf-lib.js.org/). The local desktop protocol follows the [Electron protocol API](https://www.electronjs.org/docs/latest/api/protocol/). Noto Sans is licensed under the SIL Open Font License; its license is included in `public/fonts`.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). Commercial use, modification, redistribution, and bundling with other tools are permitted, provided the copyright and license notices are retained with copies or substantial portions of the software.
+
+Third-party components and content remain subject to their respective licenses.
