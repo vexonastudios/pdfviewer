@@ -7,6 +7,12 @@ const { pathToFileURL } = require('node:url');
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'paperdesk', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
 
+const { autoUpdater } = require('electron-updater');
+autoUpdater.on('error', () => console.error('Update unavailable.'));
+const updates = require('./desktop-updates.cjs').desktopUpdates({
+  app, dialog, shell, safeStorage, autoUpdater, packageId: 'paperdesk-setup',
+  idle: () => !dirty && !cancelPrint,
+});
 let window;
 let dirty = false;
 let cancelPrint = null;
@@ -143,6 +149,7 @@ app.whenReady().then(() => {
     return net.fetch(pathToFileURL(target).toString());
   });
   Menu.setApplicationMenu(null);
+  updates.start();
   window = new BrowserWindow({
     width: 1480, height: 980, minWidth: 760, minHeight: 560, icon: path.join(assetRoot, 'app-icon.png'),
     title: 'Paperdesk PDF', backgroundColor: '#f8f7f3',
@@ -302,15 +309,8 @@ ipcMain.handle('pdf:merge-open', async event => {
 });
 ipcMain.handle('pdf:check-updates', async event => {
   validSender(event);
-  const response = await net.fetch('https://api.github.com/repos/vexonastudios/pdfviewer/releases/latest', { headers: { Accept: 'application/vnd.github+json' } });
-  if (!response.ok) throw new Error('The update service is unavailable. Try again later.');
-  const release = await response.json(), version = String(release.tag_name || '').replace(/^v/, '');
-  if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Unrecognized release version.');
-  const current = app.getVersion();
-  const newer = version.split('.').map(Number).some((part, index, parts) => part > Number(current.split('.')[index]) && parts.slice(0, index).every((value, i) => value === Number(current.split('.')[i])));
-  return { current, version, available: newer };
+  return { message: await updates.check(true) };
 });
-ipcMain.handle('pdf:download-update', async event => { validSender(event); await shell.openExternal('https://github.com/vexonastudios/pdfviewer/releases/latest'); });
 ipcMain.handle('pdf:print', async (event, images) => {
   validSender(event);
   if (cancelPrint) throw new Error('Close the current print session before starting another.');

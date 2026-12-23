@@ -4,7 +4,7 @@
 2. Run `npm ci`, `npm test`, and `npm run package` on Windows. The build prepares all PDF/OCR resources and creates the app icon from the checked-in SVG.
 3. Test the portable app with synthetic PDFs: edit/save/reopen, wrong-password rejection, recovery, final preview, cancel printing, arrange/merge and local OCR. Verify the installer in a clean Windows test account before broad distribution.
 4. Check `release/` contains only application installers and portable builds. Verify hashes and inspect Authenticode status before uploading. Documents, workspaces and signatures are excluded by the build allowlist.
-5. A `v*` tag triggers the Windows workflow, tests, builds, checksum creation and GitHub release publication. Do not publish a second release for a tag that already exists.
+5. Public CI verifies builds only. Upload the checked installer privately to Vexona storage. Pin the exact version, size, object identity, SHA-256 and SHA-512 in the website release catalog before deployment.
 
 ## Publisher signing
 

@@ -36,7 +36,9 @@ async function desktopHarness(argv = ['electron', root]) {
     net: { fetch: async url => new Response(url) },
     safeStorage: { isEncryptionAvailable: () => true, encryptString: value => Buffer.from(value, 'utf8').map(byte => byte ^ 0xaa), decryptString: value => Buffer.from(value).map(byte => byte ^ 0xaa).toString('utf8') },
   };
-  const context = vm.createContext({ require: name => name === 'electron' ? electron : require(name), __dirname: path.join(root, 'electron'), process: { argv, env: {} }, Buffer, Uint8Array, Response, URL });
+  const context = vm.createContext({ require: name => name === 'electron' ? electron :
+    name === 'electron-updater' ? { autoUpdater: { on() {} } } :
+    name === './desktop-updates.cjs' ? { desktopUpdates: () => ({ start() {}, check: async () => 'Checked' }) } : require(name), __dirname: path.join(root, 'electron'), process: { argv, env: {} }, Buffer, Uint8Array, Response, URL });
   vm.runInContext(await readFile(path.join(root, 'electron/main.cjs'), 'utf8'), context);
   await new Promise(resolve => setImmediate(resolve));
   return { handlers, listeners, protocols, dialog, appPaths, setPrintHandler: handler => { printHandler = handler; }, window: mainWindow, event: { sender: mainWindow.webContents, senderFrame: mainWindow.webContents.mainFrame } };

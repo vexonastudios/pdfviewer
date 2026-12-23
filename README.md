@@ -4,11 +4,11 @@ A local Windows Electron app for viewing PDFs, filling standard forms, placing t
 
 ## Run the app
 
-Download the Windows installer or portable executable from [GitHub Releases](https://github.com/vexonastudios/pdfviewer/releases/latest). The installer adds a Start menu shortcut; the portable app runs directly. Current builds are unsigned, so Windows may show a publisher warning. For a local build, run the commands under [Development](#development), then open the executable in `release/`.
+Download the Windows installer or portable executable from [Vexona](https://www.vexona.com/pdf-viewer) with a free account. The installer adds a Start menu shortcut; the portable app runs directly. Current builds are unsigned, so Windows may show a publisher warning. For a local build, run the commands under [Development](#development), then open the executable in `release/`.
 
 Releases contain only the application code and bundled open-source assets. Your PDFs, editable workspaces, pasted data, saved signatures, and initials remain on your computer and are excluded from this source repository and release builds.
 
-Version 1.1.0 adds crash recovery, encrypted save history, optional password-protected workspaces, final-PDF preview and checks, local English OCR, printing, page extraction/reordering/rotation and PDF merging. Existing workspaces remain compatible. Help includes a manual update check against the official GitHub release page; it sends no document content.
+Version 1.1.0 adds crash recovery, encrypted save history, optional password-protected workspaces, final-PDF preview and checks, local English OCR, printing, page extraction/reordering/rotation and PDF merging. Existing workspaces remain compatible. The 1.1.1 Windows installer offers automatic updates after a one-time connection. Use Help → Check for updates and approve the matching code in My account. Portable copies require manual replacement. Updates send the version, app identifier and device credential to Vexona. No PDF content is sent.
 
 ## Everyday use
 
