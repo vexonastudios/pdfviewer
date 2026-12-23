@@ -15,7 +15,6 @@ contextBridge.exposeInMainWorld('paperdesk', {
   recoveryRemove: (kind, id) => ipcRenderer.invoke('pdf:recovery-remove', kind, id),
   mergeOpen: () => ipcRenderer.invoke('pdf:merge-open'),
   checkUpdates: () => ipcRenderer.invoke('pdf:check-updates'),
-  downloadUpdate: () => ipcRenderer.invoke('pdf:download-update'),
   print: images => ipcRenderer.invoke('pdf:print', images),
   cancelPrint: () => ipcRenderer.invoke('pdf:print-cancel'),
   close: () => ipcRenderer.invoke('pdf:close'),
